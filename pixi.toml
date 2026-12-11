@@ -19,7 +19,7 @@ version = "0.2.11"
 # A list of conda channels to search for packages.
 # Pixi searches these channels in the specified order.
 channels = [
-    "https://prefix.dev/emscripten-forge-4x", # Provides Emscripten (WASM) specific packages.
+    "https://prefix.dev/emscripten-forge/6x", # Provides Emscripten (WASM) specific packages.
     "conda-forge",
 ]
 
@@ -132,7 +132,7 @@ platforms = ["emscripten-wasm32"]
 
 [feature.kernel.dependencies]
 # The core C++ framework for writing Jupyter kernels.
-xeus = ">=6.0.0,<7.0.0"
+xeus = ">=7.0.0,<8.0.0"
 
 
 #==============================================================================
@@ -168,7 +168,7 @@ jupyterlite-xeus = { url = "https://github.com/jupyterlite/xeus/releases/downloa
 
 build-kernel-dev = """
 rattler-build build --recipe recipe/recipe-dev.yaml \
-            -c https://repo.prefix.dev/emscripten-forge-4x \
+            -c https://repo.prefix.dev/emscripten-forge/6x \
             -c conda-forge \
             --target-platform emscripten-wasm32 \
             --no-build-id \ 
@@ -178,7 +178,7 @@ rattler-build build --recipe recipe/recipe-dev.yaml \
 
 build-kernel = """
 rattler-build build --recipe recipe/recipe-prod.yaml \
-            -c https://repo.prefix.dev/emscripten-forge-4x \
+            -c https://repo.prefix.dev/emscripten-forge/6x \
             -c conda-forge \
             --target-platform emscripten-wasm32 \
             --no-build-id \ 
@@ -198,7 +198,7 @@ install-kernel = """
 rm -rf .pixi/envs/kernel && \
 micromamba create -y -p .pixi/envs/kernel --platform emscripten-wasm32 \
     -c file://$PIXI_PROJECT_ROOT/output \
-    -c https://repo.prefix.dev/emscripten-forge-4x \
+    -c https://repo.prefix.dev/emscripten-forge/6x \
     -c conda-forge \
     $PIXI_PROJECT_ROOT/output/emscripten-wasm32/xeus-ocaml-*.conda \
     emscripten-abi xeus
